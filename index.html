@@ -152,28 +152,38 @@ body{
   gap: 6px;
 }
 
+/* ✅ ИЗМЕНЕНО: сблизили ряды и убрали лишнюю пустоту */
 .stickerGrid{
   width:100%;
   max-width: 560px;
-  height: min(72vh, 640px);     /* fills screen more */
+  height: min(72vh, 640px);
   display:grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1.25fr 1fr;  /* middle row a bit bigger */
-  gap: 14px 14px;
+
+  /* было: 1fr 1.25fr 1fr */
+  grid-template-rows: 1fr 1.08fr 1fr;
+
+  /* было: gap 14px 14px */
+  gap: 14px 8px;
+
   align-items:center;
   justify-items:center;
 }
 
+/* ✅ ИЗМЕНЕНО: добавили управляемый Y-сдвиг через --y */
 .stickerGrid .cell{
   display:flex;
   align-items:center;
   justify-content:center;
-  transform: rotate(var(--rot));
+
+  transform: translateY(var(--y, 0px)) rotate(var(--rot));
   animation: floaty 3.6s ease-in-out infinite;
 }
+
+/* ✅ ИЗМЕНЕНО: анимация учитывает --y, чтобы ничего не ломалось */
 @keyframes floaty{
-  0%,100%{ transform: translateY(0) rotate(var(--rot)); }
-  50%{ transform: translateY(-7px) rotate(var(--rot)); }
+  0%,100%{ transform: translateY(var(--y, 0px)) rotate(var(--rot)); }
+  50%{ transform: translateY(calc(var(--y, 0px) - 7px)) rotate(var(--rot)); }
 }
 
 .stickerGrid img{
@@ -199,6 +209,11 @@ body{
 .cell.c{ grid-column:1 / span 2; grid-row:2; } /* center big */
 .cell.d{ grid-column:1; grid-row:3; }
 .cell.e{ grid-column:2; grid-row:3; }
+
+/* ✅ НОВОЕ: подтянули ряды ближе друг к другу (и применится и сверху и снизу) */
+.cell.a, .cell.b { --y: -10px; }  /* верхние 2 чуть выше */
+.cell.c { --y: -18px; }           /* среднюю подтянуть к верхним */
+.cell.d, .cell.e { --y: -12px; }  /* нижние подтянуть к средней */
 
 /* Center card */
 .cardWrap{ width:100%; display:flex; justify-content:center; }
